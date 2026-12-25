@@ -227,6 +227,12 @@ def start(
         )
         return lock_info
 
+    if rtype == "stdio":
+        raise RuntimeError(
+            f"'{alias}' talks over stdin/stdout, so an MCP client has to start it "
+            "(see process.command in its runner.json)"
+        )
+
     # Local process mode (python/node etc.)
     command = _build_command(target_path, runner)
     effective_port = _find_available_port(port or default_port())

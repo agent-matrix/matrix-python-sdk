@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.13] - 2026-12-25
+
+### Added
+
+- `matrix_sdk.catalog`: installs entries of the public catalog from their own
+  manifest. It finds the manifest from the id, checks id and version, and
+  writes `manifest.json` and `runner.json` without running third-party code.
+  Remote URLs are kept exactly as published (no `/sse` is appended).
+
+### Fixed
+
+- `parse_id`, `suggest_alias` and `default_install_target` accept the ids the
+  Hub returns, such as `mcp.io-github-owner-server.stdio.2f31fb334a@0.20.2`;
+  they raised `ValueError`, which broke every `matrix install`.
+- `runtime.start` explains that a stdio server is started by the MCP client.
+
 ### Added
 
 - Standardized repository governance files (SECURITY.md, CODE_OF_CONDUCT.md,
