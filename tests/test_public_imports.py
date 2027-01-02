@@ -55,6 +55,8 @@ def test_matrix_cli_install_import_surface() -> None:
         BuildReport,
         BuildResult,
         EnvReport,
+    )
+    from matrix_sdk.installer.core import (
         LocalInstaller as CoreLocalInstaller,
     )
 

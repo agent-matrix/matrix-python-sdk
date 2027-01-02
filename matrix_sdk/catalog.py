@@ -147,11 +147,15 @@ def _package_arguments(manifest: Dict[str, Any], command: List[str]) -> Tuple[Li
         for arg in _dicts(package.get("packageArguments")):
             value, name = arg.get("value"), arg.get("name")
             if value and "{" not in str(value):
-                tokens = [str(name), str(value)] if arg.get("type") == "named" and name else [str(value)]
+                tokens = (
+                    [str(name), str(value)] if arg.get("type") == "named" and name else [str(value)]
+                )
                 if not all(t in command for t in tokens):
                     fixed += tokens
             elif arg.get("isRequired"):
-                needed.append(str(name or arg.get("valueHint") or arg.get("description") or "argument"))
+                needed.append(
+                    str(name or arg.get("valueHint") or arg.get("description") or "argument")
+                )
         break
     return fixed, needed
 
@@ -200,7 +204,9 @@ def runner_from_manifest(manifest: Dict[str, Any]) -> Dict[str, Any]:
             if declared not in ("sse", "streamable-http"):
                 # The catalog's own label says SSE for most remotes; the path is reliable.
                 declared = "sse" if parsed.path.rstrip("/").endswith("/sse") else "streamable-http"
-            runner = {"type": "connector", "url": url, "transport": declared, "integration_type": "MCP"}
+            runner = {
+                "type": "connector", "url": url, "transport": declared, "integration_type": "MCP"
+            }
             headers = _required_names(block.get("headers"))
             if headers:
                 runner["required_headers"] = headers

@@ -42,6 +42,9 @@ class SearchItem(BaseModel):
     One row in /catalog/search results.
     """
 
+    # Preserve optional evidence and future extensions just as EntityDetail does.
+    model_config = ConfigDict(extra="allow")
+
     id: str = Field(
         ..., description="Fully-qualified entity id (e.g., agent:name@1.2.3)"
     )

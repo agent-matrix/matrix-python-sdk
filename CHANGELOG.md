@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Read and validate optional Hub release evidence with `matrix_sdk.evidence.decode_evidence`
+  and `MatrixClient.get_evidence`. Search preserves additional response fields and
+  skips caching verification observations.
+
 ## [0.1.13] - 2026-12-25
 
 ### Added

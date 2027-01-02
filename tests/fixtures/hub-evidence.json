@@ -1,0 +1,141 @@
+{
+  "search": {
+    "items": [
+      {
+        "evidence": {
+          "status": "verified",
+          "release": {
+            "publisher": "io.github.example",
+            "product_id": "weather",
+            "version": "1.0.0",
+            "transport": "stdio",
+            "artifact_digest": "sha256:f3fb9b8bc03837b5d3344f326c163faf4e51cc6e1c7eaebfe157f7013238733f"
+          },
+          "checked_at": "2025-01-01T00:00:00Z",
+          "expires_at": "2100-01-01T00:00:00Z",
+          "runtime": "python-3.12",
+          "proof_ref": "proof:1.0.0"
+        },
+        "id": "alias",
+        "type": "mcp_server",
+        "name": "Weather",
+        "version": "1.0.0",
+        "summary": "",
+        "capabilities": [],
+        "frameworks": [],
+        "providers": [],
+        "score_lexical": 0.0,
+        "score_semantic": 0.0,
+        "score_quality": 0.5,
+        "score_recency": 0.499999991440087,
+        "score_final": 0.0999999991440087,
+        "fit_reason": null,
+        "manifest_url": "http://127.0.0.1:8000/catalog/manifest/alias",
+        "install_url": "http://127.0.0.1:8000/catalog/install?id=alias",
+        "snippet": null
+      },
+      {
+        "evidence": {
+          "status": "untested",
+          "release": {
+            "publisher": "io.github.example",
+            "product_id": "weather",
+            "version": "2.0.0",
+            "transport": "stdio",
+            "artifact_digest": "sha256:85e5cc0d1984b3b51669344476d674dd357852b000c6a0a6aaeec75a8d78f04d"
+          },
+          "checked_at": null,
+          "expires_at": null,
+          "runtime": null,
+          "proof_ref": null
+        },
+        "id": "new",
+        "type": "mcp_server",
+        "name": "Weather",
+        "version": "2.0.0",
+        "summary": "",
+        "capabilities": [],
+        "frameworks": [],
+        "providers": [],
+        "score_lexical": 0.0,
+        "score_semantic": 0.0,
+        "score_quality": 0.5,
+        "score_recency": 0.4999999914393739,
+        "score_final": 0.0999999991439374,
+        "fit_reason": null,
+        "manifest_url": "http://127.0.0.1:8000/catalog/manifest/new",
+        "install_url": "http://127.0.0.1:8000/catalog/install?id=new",
+        "snippet": null
+      }
+    ],
+    "total": 2
+  },
+  "detail": {
+    "alias": {
+      "evidence": {
+        "status": "verified",
+        "release": {
+          "publisher": "io.github.example",
+          "product_id": "weather",
+          "version": "1.0.0",
+          "transport": "stdio",
+          "artifact_digest": "sha256:f3fb9b8bc03837b5d3344f326c163faf4e51cc6e1c7eaebfe157f7013238733f"
+        },
+        "checked_at": "2025-01-01T00:00:00Z",
+        "expires_at": "2100-01-01T00:00:00Z",
+        "runtime": "python-3.12",
+        "proof_ref": "proof:1.0.0"
+      },
+      "id": "alias",
+      "type": "mcp_server",
+      "name": "Weather",
+      "version": "1.0.0",
+      "summary": null,
+      "description": null,
+      "capabilities": [],
+      "frameworks": [],
+      "providers": [],
+      "license": null,
+      "homepage": null,
+      "source_url": null,
+      "quality_score": 1.0,
+      "release_ts": null,
+      "readme_blob_ref": null,
+      "created_at": "2026-12-31T00:43:21",
+      "updated_at": "2026-12-31T00:43:21"
+    },
+    "new": {
+      "evidence": {
+        "status": "untested",
+        "release": {
+          "publisher": "io.github.example",
+          "product_id": "weather",
+          "version": "2.0.0",
+          "transport": "stdio",
+          "artifact_digest": "sha256:85e5cc0d1984b3b51669344476d674dd357852b000c6a0a6aaeec75a8d78f04d"
+        },
+        "checked_at": null,
+        "expires_at": null,
+        "runtime": null,
+        "proof_ref": null
+      },
+      "id": "new",
+      "type": "mcp_server",
+      "name": "Weather",
+      "version": "2.0.0",
+      "summary": null,
+      "description": null,
+      "capabilities": [],
+      "frameworks": [],
+      "providers": [],
+      "license": null,
+      "homepage": null,
+      "source_url": null,
+      "quality_score": 1.0,
+      "release_ts": null,
+      "readme_blob_ref": null,
+      "created_at": "2026-12-31T00:43:21",
+      "updated_at": "2026-12-31T00:43:21"
+    }
+  }
+}
