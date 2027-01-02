@@ -29,10 +29,15 @@ from __future__ import annotations
 
 import json
 import os
-from typing import Any, Dict, Iterable, Optional, Type, TypeVar, Union
+from collections.abc import Callable
+from datetime import datetime
+from typing import TYPE_CHECKING, Any, Dict, Iterable, Optional, Type, TypeVar, Union
 from urllib.parse import quote, urlencode
 
 import httpx
+
+if TYPE_CHECKING:
+    from .evidence import CatalogEvidence, ReleaseIdentity
 
 # >>> Minimal, production-safe TLS hardening import (no behavior change when not needed)
 from .ssl_compat import configure_ssl_trust  # production-safe TLS hardening
@@ -75,6 +80,13 @@ __all__ = [
 ]
 
 T = TypeVar("T")
+
+
+def _contains_evidence(data: Any) -> bool:
+    rows = data.get("items") if isinstance(data, dict) else None
+    return isinstance(rows, list) and any(
+        isinstance(row, dict) and "evidence" in row for row in rows
+    )
 
 
 class MatrixError(MatrixAPIError):
@@ -231,6 +243,11 @@ class MatrixClient:
             return
 
         data = self._safe_json(resp)
+        directives = resp.headers.get("Cache-Control", "").lower().split(",")
+        if "no-store" in {token.strip() for token in directives}:
+            return
+        if _contains_evidence(data):
+            return
         etag = resp.headers.get("ETag")
 
         if self._cache_mode == "legacy":
@@ -243,17 +260,28 @@ class MatrixClient:
             except Exception:
                 pass
 
+    def _cached_search(self, payload: Any) -> Any:
+        # Never revive proof from a previously stored response, even on a 304.
+        if _contains_evidence(payload):
+            payload = dict(payload)
+            payload["items"] = [
+                {k: v for k, v in row.items() if k != "evidence"}
+                if isinstance(row, dict) else row
+                for row in payload["items"]
+            ]
+        return self._parse(SearchResponse, payload)
+
     def _handle_not_modified(
         self, cache_context: Any
     ) -> Union[SearchResponse, Dict[str, Any]]:
         if self._cache_mode == "legacy" and cache_context is not None:
-            return self._parse(SearchResponse, cache_context.payload)
+            return self._cached_search(cache_context.payload)
 
         if self._cache_mode == "simple" and cache_context is not None:
             try:
                 body = self.cache.get_body(cache_context)
                 if body is not None:
-                    return self._parse(SearchResponse, body)
+                    return self._cached_search(body)
             except Exception:
                 pass
 
@@ -284,7 +312,7 @@ class MatrixClient:
                 if self._cache_mode == "legacy":
                     fresh = self.cache.get(cache_context, allow_expired=False)
                     if fresh:
-                        return self._parse(SearchResponse, fresh.payload)
+                        return self._cached_search(fresh.payload)
                 elif self._cache_mode == "simple":
                     return self._handle_not_modified(cache_context)
 
@@ -296,6 +324,22 @@ class MatrixClient:
         enc = quote(id, safe=":@")
         resp = self._request("GET", f"/catalog/entities/{enc}")
         return self._parse(EntityDetail, self._safe_json(resp))
+
+    def get_evidence(
+        self,
+        id: str,
+        *,
+        expected: ReleaseIdentity | None = None,
+        clock: Callable[[], datetime] | None = None,
+    ) -> CatalogEvidence:
+        """One normal detail read. Transport failures remain MatrixError instances."""
+        from .evidence import CatalogEvidence, decode_evidence
+
+        item = self.get_entity(id)
+        actual = item.get("id") if isinstance(item, dict) else getattr(item, "id", None)
+        if actual != id:
+            return CatalogEvidence(status="unknown")
+        return decode_evidence(item, expected=expected, clock=clock)
 
     def entity(self, id: str) -> Union[EntityDetail, Dict[str, Any]]:
         return self.get_entity(id)
